@@ -1,0 +1,19 @@
+# /opt/jarvis/compose/caddy.yml
+services:
+  caddy:
+    build:
+      context: ../docker/caddy
+    container_name: jarvis-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - TZ=${TZ}
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+    networks:
+      - jarvis_net
+    volumes:
+      - ../config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../data/caddy/data:/data       # SSL 인증서가 영구 저장되는 곳
+      - ../data/caddy/config:/config   # Caddy 내부 설정 상태 저장

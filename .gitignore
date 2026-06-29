@@ -1,0 +1,19 @@
+# env
+.env
+
+# data volumes
+data/
+logs/
+backups/
+
+# node/python cache
+__pycache__/
+*.pyc
+node_modules/
+
+# secrets
+*.key
+*.pem
+
+# docker volumes
+*.db

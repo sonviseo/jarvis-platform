@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: jarvis-postgres
+    restart: always
+    networks:
+      - jarvis_net
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Thsqltj2@
+      POSTGRES_DB: litellm
+    volumes:
+      # 데이터를 미리 만들어둔 data/postgres 폴더에 영구 저장
+      - ../data/postgres:/var/lib/postgresql/data

@@ -1,0 +1,38 @@
+services:
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: jarvis-openclaw
+    command:
+      ["openclaw", "gateway", "run", "--allow-unconfigured"]
+    ports:
+      - "18789:18789"   # gateway
+      - "18790:18790"
+      - "9000:9000"     # api (optional custom layer)
+
+    environment:
+      gateway.mode: local
+      # LLM 연결 (LiteLLM 붙이기)
+      LITELLM_BASE_URL: http://jarvis-litellm:4000/v1
+      LITELLM_API_KEY: sk-local
+
+      # 기본 모델 선택
+      DEFAULT_FAST_MODEL: fast
+      DEFAULT_SMART_MODEL: smart
+
+      # memory / state
+      MEMORY_BACKEND: qdrant
+      QDRANT_URL: http://jarvis-qdrant:6333
+
+      # auth
+      OPENCLAW_GATEWAY_TOKEN: sk-local
+
+    networks:
+      - jarvis_net
+    volumes:
+      - ./config:/root/.openclaw
+
+    restart: unless-stopped
+
+networks:
+  jarvis_net:
+    external: true

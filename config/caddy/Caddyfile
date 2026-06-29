@@ -1,0 +1,6 @@
+chat.xodud2.com {
+    reverse_proxy jarvis-openwebui:8080
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+}

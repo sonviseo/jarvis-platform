@@ -1,0 +1,10 @@
+# /opt/jarvis/compose/qdrant.yml
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: jarvis-qdrant
+    restart: always
+    networks:
+      - jarvis_net
+    volumes:
+      - ../data/qdrant:/qdrant/storage

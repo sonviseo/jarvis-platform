@@ -1,0 +1,11 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: jarvis-ollama
+    restart: always
+    networks:
+      - jarvis_net
+    ports:
+      - "11434:11434"
+    volumes:
+      - ../data/ollama:/root/.ollama

@@ -1,0 +1,11 @@
+# /opt/jarvis/compose/redis.yml
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: jarvis-redis
+    restart: always
+    networks:
+      - jarvis_net
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ../data/redis:/data

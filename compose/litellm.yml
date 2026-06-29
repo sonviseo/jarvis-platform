@@ -1,0 +1,22 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    container_name: jarvis-litellm
+    restart: unless-stopped
+    command:
+      - "--config=/app/config.yaml"
+    ports:
+      - "4000:4000"
+    volumes:
+      - ../config/litellm/config.yaml:/app/config.yaml
+    environment:
+      TZ: ${TZ}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
+    depends_on:
+      - ollama
+    networks:
+      - jarvis_net
+networks:
+  jarvis_net:
+    external: true

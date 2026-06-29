@@ -1,0 +1,14 @@
+name: jarvis-platform
+
+include:
+  - compose/caddy.yml
+  - compose/postgres.yml
+  - compose/redis.yml
+  - compose/qdrant.yml
+  - compose/ollama.yml
+  - compose/openwebui.yml
+  - compose/litellm.yml
+
+networks:
+  jarvis_net:
+    external: true
