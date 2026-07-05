@@ -15,6 +15,8 @@ llm:
 
 agent:
   default_model: fast
+  
+  mode: planner_executor
 
   routing_rules:
     - intent: "simple"
@@ -26,7 +28,12 @@ agent:
     - intent: "tool_use"
       model: smart
 
+    - intent: "planing"
+      model: smart
+
 memory:
+  auto_recall: true
+  top_k: 5
   provider: qdrant
   url: http://jarvis-qdrant:6333
   collection: jarvis_memory
@@ -36,6 +43,11 @@ memory:
 
 tools:
   mode: mcp
+
+  expose_openai_tools: true
+  auto_execute: true
+
+  bridge: openai
 
   registry:
     - name: docker

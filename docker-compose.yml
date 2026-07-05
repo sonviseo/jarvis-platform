@@ -8,6 +8,7 @@ include:
   - compose/ollama.yml
   - compose/openwebui.yml
   - compose/litellm.yml
+  - compose/crewai.yml
 
 networks:
   jarvis_net:

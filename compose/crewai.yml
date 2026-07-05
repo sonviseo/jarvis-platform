@@ -1,0 +1,22 @@
+services:
+  crewai_service:
+    build:
+      context: ..
+      dockerfile: docker/crewai/Dockerfile
+    container_name: jarvis-crewai
+    platform: linux/arm64
+    volumes:
+      - ../agents/templates:/app
+      - ../workspace:/workspace
+    environment:
+      - OPENAI_API_BASE=http://jarvis-litellm:4000/v1  # 컨테이너 이름으로 통일
+      - OPENAI_API_KEY=dummy
+    working_dir: /app
+    command: python main.py  # ◀ 이제 켜지자마자 바로 파이썬만 실행됩니다!
+    restart: always
+    networks:
+      - jarvis_net
+
+networks:
+  jarvis_net:
+    external: true

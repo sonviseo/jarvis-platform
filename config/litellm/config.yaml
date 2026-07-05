@@ -4,12 +4,33 @@ model_list:
     litellm_params:
       model: ollama/qwen3:8b
       api_base: http://ollama:11434
+      stream: true
 
   - model_name: smart
     litellm_params:
       model: ollama/qwen3:14b
       api_base: http://ollama:11434
+      stream: true
+
+  - model_name: sonviseo-manager
+    litellm_params:
+      model: openai/gpt-4o
+      api_base: https://api.githubcopilot.com  # Copilot API 엔드포인트
+      api_key: "your_github_copilot_token_here" # 발급받은 깃허브 토큰
+  - model_name: sonviseo-worker
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_base: https://api.githubcopilot.com
+      api_key: "your_github_copilot_token_here"
+  - model_name: sonviseo-coder
+    litellm_params:
+      model: openai/gpt-4o
+      api_base: https://api.githubcopilot.com
+      api_key: "your_github_copilot_token_here"
 
 general_settings:
   master_key: sk-local
   database_url: postgresql://postgres:Thsqltj2@@jarvis-postgres:5432/litellm
+  drop_params: false
+  enable_function_calling: true
+  allow_tool_use: true
